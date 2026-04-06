@@ -601,6 +601,15 @@ pub enum CoreUsersSetPasswordCreateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`core_users_set_password_hash_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CoreUsersSetPasswordHashCreateError {
+    Status400(),
+    Status403(models::GenericError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`core_users_update`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -5208,6 +5217,54 @@ pub async fn core_users_set_password_create(
     } else {
         let content = resp.text().await?;
         let entity: Option<CoreUsersSetPasswordCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Set a user's password from a pre-hashed Django password value.  This updates authentik's local
+/// password verifier only. It does not attempt to propagate the password change to LDAP or Kerberos
+/// because no raw password is available from the request payload.
+pub async fn core_users_set_password_hash_create(
+    configuration: &configuration::Configuration,
+    id: i32,
+    user_password_hash_set_request: models::UserPasswordHashSetRequest,
+) -> Result<(), Error<CoreUsersSetPasswordHashCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_id = id;
+    let p_body_user_password_hash_set_request = user_password_hash_set_request;
+
+    let uri_str = format!(
+        "{}/core/users/{id}/set_password_hash/",
+        configuration.base_path,
+        id = p_path_id
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_user_password_hash_set_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CoreUsersSetPasswordHashCreateError> =
+            serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,

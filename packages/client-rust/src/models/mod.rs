@@ -1672,6 +1672,8 @@ pub mod user_o_auth_source_connection;
 pub use self::user_o_auth_source_connection::UserOAuthSourceConnection;
 pub mod user_o_auth_source_connection_request;
 pub use self::user_o_auth_source_connection_request::UserOAuthSourceConnectionRequest;
+pub mod user_password_hash_set_request;
+pub use self::user_password_hash_set_request::UserPasswordHashSetRequest;
 pub mod user_password_set_request;
 pub use self::user_password_set_request::UserPasswordSetRequest;
 pub mod user_path;
