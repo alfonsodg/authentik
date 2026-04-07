@@ -139,6 +139,7 @@ const (
 	MODELENUM_AUTHENTIK_PROVIDERS_SSF_SSFPROVIDER                                         ModelEnum = "authentik_providers_ssf.ssfprovider"
 	MODELENUM_AUTHENTIK_PROVIDERS_WS_FEDERATION_WSFEDERATIONPROVIDER                      ModelEnum = "authentik_providers_ws_federation.wsfederationprovider"
 	MODELENUM_AUTHENTIK_REPORTS_DATAEXPORT                                                ModelEnum = "authentik_reports.dataexport"
+	MODELENUM_AUTHENTIK_STAGES_ACCOUNT_LOCKDOWN_ACCOUNTLOCKDOWNSTAGE                      ModelEnum = "authentik_stages_account_lockdown.accountlockdownstage"
 	MODELENUM_AUTHENTIK_STAGES_AUTHENTICATOR_ENDPOINT_GDTC_AUTHENTICATORENDPOINTGDTCSTAGE ModelEnum = "authentik_stages_authenticator_endpoint_gdtc.authenticatorendpointgdtcstage"
 	MODELENUM_AUTHENTIK_STAGES_MTLS_MUTUALTLSSTAGE                                        ModelEnum = "authentik_stages_mtls.mutualtlsstage"
 	MODELENUM_AUTHENTIK_STAGES_SOURCE_SOURCESTAGE                                         ModelEnum = "authentik_stages_source.sourcestage"
@@ -264,6 +265,7 @@ var AllowedModelEnumEnumValues = []ModelEnum{
 	"authentik_providers_ssf.ssfprovider",
 	"authentik_providers_ws_federation.wsfederationprovider",
 	"authentik_reports.dataexport",
+	"authentik_stages_account_lockdown.accountlockdownstage",
 	"authentik_stages_authenticator_endpoint_gdtc.authenticatorendpointgdtcstage",
 	"authentik_stages_mtls.mutualtlsstage",
 	"authentik_stages_source.sourcestage",

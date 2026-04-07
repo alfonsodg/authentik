@@ -36,6 +36,7 @@ type CurrentBrand struct {
 	FlowUnenrollment          *string            `json:"flow_unenrollment,omitempty"`
 	FlowUserSettings          *string            `json:"flow_user_settings,omitempty"`
 	FlowDeviceCode            *string            `json:"flow_device_code,omitempty"`
+	FlowLockdown              *string            `json:"flow_lockdown,omitempty"`
 	DefaultLocale             string             `json:"default_locale"`
 	Flags                     CurrentBrandFlags  `json:"flags"`
 	AdditionalProperties      map[string]interface{}
@@ -483,6 +484,38 @@ func (o *CurrentBrand) SetFlowDeviceCode(v string) {
 	o.FlowDeviceCode = &v
 }
 
+// GetFlowLockdown returns the FlowLockdown field value if set, zero value otherwise.
+func (o *CurrentBrand) GetFlowLockdown() string {
+	if o == nil || IsNil(o.FlowLockdown) {
+		var ret string
+		return ret
+	}
+	return *o.FlowLockdown
+}
+
+// GetFlowLockdownOk returns a tuple with the FlowLockdown field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CurrentBrand) GetFlowLockdownOk() (*string, bool) {
+	if o == nil || IsNil(o.FlowLockdown) {
+		return nil, false
+	}
+	return o.FlowLockdown, true
+}
+
+// HasFlowLockdown returns a boolean if a field has been set.
+func (o *CurrentBrand) HasFlowLockdown() bool {
+	if o != nil && !IsNil(o.FlowLockdown) {
+		return true
+	}
+
+	return false
+}
+
+// SetFlowLockdown gets a reference to the given string and assigns it to the FlowLockdown field.
+func (o *CurrentBrand) SetFlowLockdown(v string) {
+	o.FlowLockdown = &v
+}
+
 // GetDefaultLocale returns the DefaultLocale field value
 func (o *CurrentBrand) GetDefaultLocale() string {
 	if o == nil {
@@ -568,6 +601,9 @@ func (o CurrentBrand) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FlowDeviceCode) {
 		toSerialize["flow_device_code"] = o.FlowDeviceCode
 	}
+	if !IsNil(o.FlowLockdown) {
+		toSerialize["flow_lockdown"] = o.FlowLockdown
+	}
 	toSerialize["default_locale"] = o.DefaultLocale
 	toSerialize["flags"] = o.Flags
 
@@ -638,6 +674,7 @@ func (o *CurrentBrand) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "flow_unenrollment")
 		delete(additionalProperties, "flow_user_settings")
 		delete(additionalProperties, "flow_device_code")
+		delete(additionalProperties, "flow_lockdown")
 		delete(additionalProperties, "default_locale")
 		delete(additionalProperties, "flags")
 		o.AdditionalProperties = additionalProperties
