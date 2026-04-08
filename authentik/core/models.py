@@ -81,6 +81,13 @@ def _get_default_source_icon_themed_urls(icon_name: str) -> dict[str, str] | Non
     return None
 
 
+def _get_default_source_icon_url(icon_name: str) -> str | None:
+    themed_urls = _get_default_source_icon_themed_urls(icon_name)
+    if themed_urls:
+        return themed_urls["light"]
+    return None
+
+
 USER_ATTRIBUTE_EXPIRES = f"{_USER_ATTR_PREFIX}/expires"
 USER_ATTRIBUTE_DELETE_ON_LOGOUT = f"{_USER_ATTR_PREFIX}/delete-on-logout"
 USER_ATTRIBUTE_SOURCES = f"{_USER_ATTR_PREFIX}/sources"
@@ -979,14 +986,18 @@ class Source(ManagedModel, SerializerModel, PolicyBindingModel):
 
     @property
     def icon_url(self) -> str | None:
-        """Get the URL to the source icon. Only returns user-configured icons."""
+        """Get the URL to the source icon."""
         manager = get_file_manager(FileUsage.MEDIA)
+        custom_icon = None
         try:
-            if self.icon:
-                return manager.file_url(self.icon)
+            custom_icon = self.icon
         except AttributeError:
             # Abstract type instances (created via __new__) don't have field state.
-            return None
+            custom_icon = None
+        if custom_icon:
+            return manager.file_url(custom_icon)
+        if self.default_icon_name:
+            return _get_default_source_icon_url(self.default_icon_name)
         return None
 
     @property
@@ -994,11 +1005,14 @@ class Source(ManagedModel, SerializerModel, PolicyBindingModel):
         """Get themed URLs for source icon."""
         manager = get_file_manager(FileUsage.MEDIA)
         # If the user set a custom icon, check if it supports themes.
+        custom_icon = None
         try:
-            if self.icon:
-                return manager.themed_urls(self.icon)
+            custom_icon = self.icon
         except AttributeError:
-            pass
+            # Abstract type instances (created via __new__) don't have field state.
+            custom_icon = None
+        if custom_icon:
+            return manager.themed_urls(custom_icon)
         # Fall back to built-in default icons.
         if self.default_icon_name:
             return _get_default_source_icon_themed_urls(self.default_icon_name)
