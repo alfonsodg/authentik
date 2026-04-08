@@ -2,6 +2,7 @@ import "#elements/LicenseNotice";
 import "#elements/Alert";
 
 import { ResolvedUITheme } from "#common/theme";
+
 import { WithLicenseSummary } from "#elements/mixins/license";
 import { FontAwesomeProtocol } from "#elements/utils/images";
 import { WizardPage } from "#elements/wizard/WizardPage";
