@@ -21,11 +21,12 @@ var _ MappedNullable = &UserSetting{}
 
 // UserSetting Serializer for User settings for stages and sources
 type UserSetting struct {
-	ObjectUid            string  `json:"object_uid"`
-	Component            string  `json:"component"`
-	Title                string  `json:"title"`
-	ConfigureUrl         *string `json:"configure_url,omitempty"`
-	IconUrl              *string `json:"icon_url,omitempty"`
+	ObjectUid            string             `json:"object_uid"`
+	Component            string             `json:"component"`
+	Title                string             `json:"title"`
+	ConfigureUrl         *string            `json:"configure_url,omitempty"`
+	IconUrl              NullableString     `json:"icon_url,omitempty"`
+	IconThemedUrls       NullableThemedUrls `json:"icon_themed_urls,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -155,36 +156,90 @@ func (o *UserSetting) SetConfigureUrl(v string) {
 	o.ConfigureUrl = &v
 }
 
-// GetIconUrl returns the IconUrl field value if set, zero value otherwise.
+// GetIconUrl returns the IconUrl field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *UserSetting) GetIconUrl() string {
-	if o == nil || IsNil(o.IconUrl) {
+	if o == nil || IsNil(o.IconUrl.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.IconUrl
+	return *o.IconUrl.Get()
 }
 
 // GetIconUrlOk returns a tuple with the IconUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *UserSetting) GetIconUrlOk() (*string, bool) {
-	if o == nil || IsNil(o.IconUrl) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IconUrl, true
+	return o.IconUrl.Get(), o.IconUrl.IsSet()
 }
 
 // HasIconUrl returns a boolean if a field has been set.
 func (o *UserSetting) HasIconUrl() bool {
-	if o != nil && !IsNil(o.IconUrl) {
+	if o != nil && o.IconUrl.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIconUrl gets a reference to the given string and assigns it to the IconUrl field.
+// SetIconUrl gets a reference to the given NullableString and assigns it to the IconUrl field.
 func (o *UserSetting) SetIconUrl(v string) {
-	o.IconUrl = &v
+	o.IconUrl.Set(&v)
+}
+
+// SetIconUrlNil sets the value for IconUrl to be an explicit nil
+func (o *UserSetting) SetIconUrlNil() {
+	o.IconUrl.Set(nil)
+}
+
+// UnsetIconUrl ensures that no value is present for IconUrl, not even an explicit nil
+func (o *UserSetting) UnsetIconUrl() {
+	o.IconUrl.Unset()
+}
+
+// GetIconThemedUrls returns the IconThemedUrls field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UserSetting) GetIconThemedUrls() ThemedUrls {
+	if o == nil || IsNil(o.IconThemedUrls.Get()) {
+		var ret ThemedUrls
+		return ret
+	}
+	return *o.IconThemedUrls.Get()
+}
+
+// GetIconThemedUrlsOk returns a tuple with the IconThemedUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UserSetting) GetIconThemedUrlsOk() (*ThemedUrls, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IconThemedUrls.Get(), o.IconThemedUrls.IsSet()
+}
+
+// HasIconThemedUrls returns a boolean if a field has been set.
+func (o *UserSetting) HasIconThemedUrls() bool {
+	if o != nil && o.IconThemedUrls.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIconThemedUrls gets a reference to the given NullableThemedUrls and assigns it to the IconThemedUrls field.
+func (o *UserSetting) SetIconThemedUrls(v ThemedUrls) {
+	o.IconThemedUrls.Set(&v)
+}
+
+// SetIconThemedUrlsNil sets the value for IconThemedUrls to be an explicit nil
+func (o *UserSetting) SetIconThemedUrlsNil() {
+	o.IconThemedUrls.Set(nil)
+}
+
+// UnsetIconThemedUrls ensures that no value is present for IconThemedUrls, not even an explicit nil
+func (o *UserSetting) UnsetIconThemedUrls() {
+	o.IconThemedUrls.Unset()
 }
 
 func (o UserSetting) MarshalJSON() ([]byte, error) {
@@ -203,8 +258,11 @@ func (o UserSetting) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ConfigureUrl) {
 		toSerialize["configure_url"] = o.ConfigureUrl
 	}
-	if !IsNil(o.IconUrl) {
-		toSerialize["icon_url"] = o.IconUrl
+	if o.IconUrl.IsSet() {
+		toSerialize["icon_url"] = o.IconUrl.Get()
+	}
+	if o.IconThemedUrls.IsSet() {
+		toSerialize["icon_themed_urls"] = o.IconThemedUrls.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -256,6 +314,7 @@ func (o *UserSetting) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "configure_url")
 		delete(additionalProperties, "icon_url")
+		delete(additionalProperties, "icon_themed_urls")
 		o.AdditionalProperties = additionalProperties
 	}
 

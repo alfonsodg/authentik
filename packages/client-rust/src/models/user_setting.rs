@@ -21,8 +21,20 @@ pub struct UserSetting {
     pub title: String,
     #[serde(rename = "configure_url", skip_serializing_if = "Option::is_none")]
     pub configure_url: Option<String>,
-    #[serde(rename = "icon_url", skip_serializing_if = "Option::is_none")]
-    pub icon_url: Option<String>,
+    #[serde(
+        rename = "icon_url",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub icon_url: Option<Option<String>>,
+    #[serde(
+        rename = "icon_themed_urls",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub icon_themed_urls: Option<Option<models::ThemedUrls>>,
 }
 
 impl UserSetting {
@@ -34,6 +46,7 @@ impl UserSetting {
             title,
             configure_url: None,
             icon_url: None,
+            icon_themed_urls: None,
         }
     }
 }

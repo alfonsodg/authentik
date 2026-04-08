@@ -47,11 +47,12 @@ type SAMLSource struct {
 	// How the source determines if an existing user should be authenticated or a new user enrolled.
 	UserMatchingMode *UserMatchingModeEnum `json:"user_matching_mode,omitempty"`
 	// Objects that are managed by authentik. These objects are created and updated automatically. This flag only indicates that an object can be overwritten by migrations. You can still modify the objects via the API, but expect changes to be overwritten in a later update.
-	Managed          NullableString     `json:"managed"`
-	UserPathTemplate *string            `json:"user_path_template,omitempty"`
-	Icon             *string            `json:"icon,omitempty"`
-	IconUrl          string             `json:"icon_url"`
-	IconThemedUrls   NullableThemedUrls `json:"icon_themed_urls"`
+	Managed          NullableString `json:"managed"`
+	UserPathTemplate *string        `json:"user_path_template,omitempty"`
+	Icon             *string        `json:"icon,omitempty"`
+	// Get the URL to the source icon. Only returns user-configured icons.
+	IconUrl        NullableString     `json:"icon_url"`
+	IconThemedUrls NullableThemedUrls `json:"icon_themed_urls"`
 	// How the source determines if an existing group should be used or a new group created.
 	GroupMatchingMode *GroupMatchingModeEnum `json:"group_matching_mode,omitempty"`
 	// Flow used before authentication.
@@ -90,7 +91,7 @@ type _SAMLSource SAMLSource
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSAMLSource(pk string, name string, slug string, component string, verboseName string, verboseNamePlural string, metaModelName string, managed NullableString, iconUrl string, iconThemedUrls NullableThemedUrls, preAuthenticationFlow string, ssoUrl string) *SAMLSource {
+func NewSAMLSource(pk string, name string, slug string, component string, verboseName string, verboseNamePlural string, metaModelName string, managed NullableString, iconUrl NullableString, iconThemedUrls NullableThemedUrls, preAuthenticationFlow string, ssoUrl string) *SAMLSource {
 	this := SAMLSource{}
 	this.Pk = pk
 	this.Name = name
@@ -652,27 +653,29 @@ func (o *SAMLSource) SetIcon(v string) {
 }
 
 // GetIconUrl returns the IconUrl field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *SAMLSource) GetIconUrl() string {
-	if o == nil {
+	if o == nil || o.IconUrl.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.IconUrl
+	return *o.IconUrl.Get()
 }
 
 // GetIconUrlOk returns a tuple with the IconUrl field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SAMLSource) GetIconUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.IconUrl, true
+	return o.IconUrl.Get(), o.IconUrl.IsSet()
 }
 
 // SetIconUrl sets field value
 func (o *SAMLSource) SetIconUrl(v string) {
-	o.IconUrl = v
+	o.IconUrl.Set(&v)
 }
 
 // GetIconThemedUrls returns the IconThemedUrls field value
@@ -1321,7 +1324,7 @@ func (o SAMLSource) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Icon) {
 		toSerialize["icon"] = o.Icon
 	}
-	toSerialize["icon_url"] = o.IconUrl
+	toSerialize["icon_url"] = o.IconUrl.Get()
 	toSerialize["icon_themed_urls"] = o.IconThemedUrls.Get()
 	if !IsNil(o.GroupMatchingMode) {
 		toSerialize["group_matching_mode"] = o.GroupMatchingMode

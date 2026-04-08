@@ -80,8 +80,9 @@ pub struct SamlSource {
     pub user_path_template: Option<String>,
     #[serde(rename = "icon", skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
-    #[serde(rename = "icon_url")]
-    pub icon_url: String,
+    /// Get the URL to the source icon. Only returns user-configured icons.
+    #[serde(rename = "icon_url", deserialize_with = "Option::deserialize")]
+    pub icon_url: Option<String>,
     #[serde(rename = "icon_themed_urls", deserialize_with = "Option::deserialize")]
     pub icon_themed_urls: Option<models::ThemedUrls>,
     /// How the source determines if an existing group should be used or a new group created.
@@ -180,7 +181,7 @@ impl SamlSource {
         verbose_name_plural: String,
         meta_model_name: String,
         managed: Option<String>,
-        icon_url: String,
+        icon_url: Option<String>,
         icon_themed_urls: Option<models::ThemedUrls>,
         pre_authentication_flow: uuid::Uuid,
         sso_url: String,

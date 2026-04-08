@@ -47,12 +47,13 @@ type LDAPSource struct {
 	// How the source determines if an existing user should be authenticated or a new user enrolled.
 	UserMatchingMode *UserMatchingModeEnum `json:"user_matching_mode,omitempty"`
 	// Objects that are managed by authentik. These objects are created and updated automatically. This flag only indicates that an object can be overwritten by migrations. You can still modify the objects via the API, but expect changes to be overwritten in a later update.
-	Managed          NullableString     `json:"managed"`
-	UserPathTemplate *string            `json:"user_path_template,omitempty"`
-	Icon             *string            `json:"icon,omitempty"`
-	IconUrl          string             `json:"icon_url"`
-	IconThemedUrls   NullableThemedUrls `json:"icon_themed_urls"`
-	ServerUri        string             `json:"server_uri"`
+	Managed          NullableString `json:"managed"`
+	UserPathTemplate *string        `json:"user_path_template,omitempty"`
+	Icon             *string        `json:"icon,omitempty"`
+	// Get the URL to the source icon. Only returns user-configured icons.
+	IconUrl        NullableString     `json:"icon_url"`
+	IconThemedUrls NullableThemedUrls `json:"icon_themed_urls"`
+	ServerUri      string             `json:"server_uri"`
 	// Optionally verify the LDAP Server's Certificate against the CA Chain in this keypair.
 	PeerCertificate NullableString `json:"peer_certificate,omitempty"`
 	// Client certificate to authenticate against the LDAP Server's Certificate.
@@ -99,7 +100,7 @@ type _LDAPSource LDAPSource
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLDAPSource(pk string, name string, slug string, component string, verboseName string, verboseNamePlural string, metaModelName string, managed NullableString, iconUrl string, iconThemedUrls NullableThemedUrls, serverUri string, baseDn string, connectivity map[string]map[string]string) *LDAPSource {
+func NewLDAPSource(pk string, name string, slug string, component string, verboseName string, verboseNamePlural string, metaModelName string, managed NullableString, iconUrl NullableString, iconThemedUrls NullableThemedUrls, serverUri string, baseDn string, connectivity map[string]map[string]string) *LDAPSource {
 	this := LDAPSource{}
 	this.Pk = pk
 	this.Name = name
@@ -662,27 +663,29 @@ func (o *LDAPSource) SetIcon(v string) {
 }
 
 // GetIconUrl returns the IconUrl field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *LDAPSource) GetIconUrl() string {
-	if o == nil {
+	if o == nil || o.IconUrl.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.IconUrl
+	return *o.IconUrl.Get()
 }
 
 // GetIconUrlOk returns a tuple with the IconUrl field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *LDAPSource) GetIconUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.IconUrl, true
+	return o.IconUrl.Get(), o.IconUrl.IsSet()
 }
 
 // SetIconUrl sets field value
 func (o *LDAPSource) SetIconUrl(v string) {
-	o.IconUrl = v
+	o.IconUrl.Set(&v)
 }
 
 // GetIconThemedUrls returns the IconThemedUrls field value
@@ -1506,7 +1509,7 @@ func (o LDAPSource) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Icon) {
 		toSerialize["icon"] = o.Icon
 	}
-	toSerialize["icon_url"] = o.IconUrl
+	toSerialize["icon_url"] = o.IconUrl.Get()
 	toSerialize["icon_themed_urls"] = o.IconThemedUrls.Get()
 	toSerialize["server_uri"] = o.ServerUri
 	if o.PeerCertificate.IsSet() {
