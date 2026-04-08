@@ -43,6 +43,11 @@ export function themeMeta(theme: ResolvedUITheme) {
 export interface IFrameTemplateInit {
     challengeURL: string;
     theme: ResolvedUITheme;
+    /**
+     * If `true`, the script element will fire `loadListener()` on load.
+     * Defaults to `true`.
+     */
+    scriptOnLoad?: boolean;
 }
 
 /**
@@ -55,7 +60,7 @@ export interface IFrameTemplateInit {
  */
 export function iframeTemplate(
     children: TemplateResult,
-    { challengeURL, theme }: IFrameTemplateInit,
+    { challengeURL, theme, scriptOnLoad = true }: IFrameTemplateInit,
 ) {
     return createDocumentTemplate({
         head: html`
@@ -108,7 +113,14 @@ export function iframeTemplate(
                 }
             </style>
             ${children}
+<<<<<<< HEAD
             <script onload="loadListener()" src="${challengeURL}"></script>
+=======
+            <script
+                ${scriptOnLoad ? 'onload="loadListener()"' : ""}
+                src="${challengeURL.toString()}"
+            ></script>
+>>>>>>> 59ac8ba59 ( web: Fix duplicate Turnstile widgets after extended idle (#21380))
         `,
     });
 }

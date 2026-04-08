@@ -575,10 +575,86 @@ export class CaptchaStage extends BaseStage<CaptchaChallenge, CaptchaChallengeRe
                 this.error = pluckErrorDetail(error, "Unspecified error");
             }
 
+<<<<<<< HEAD
             // We begin listening for locale changes once a handler has been successfully run
             // to avoid interrupting the initial load.
             window.addEventListener(LOCALE_STATUS_EVENT, this.#localeStatusListener, {
                 signal: this.#listenController.signal,
+=======
+        try {
+            await this.#run(controller);
+            this.#logger.debug(`[${globalName}]: handler succeeded`);
+
+            this.activeController = controller;
+        } catch (error) {
+            this.#logger.debug(`[${globalName}]: handler failed`);
+            this.#logger.debug(error);
+
+            this.error = pluckErrorDetail(error, "Unspecified error");
+            this.removeController(controller);
+        }
+
+        // We begin listening for locale changes once a handler has been successfully run
+        // to avoid interrupting the initial load.
+        window.addEventListener(LOCALE_STATUS_EVENT, this.#localeStatusListener, {
+            signal: this.#listenController.signal,
+        });
+    };
+
+    async #run(controller: CaptchaController): Promise<void> {
+        if (!this.challenge) {
+            throw new Error("No challenge available");
+        }
+
+        if (!this.challenge.interactive) {
+            await controller.execute();
+        }
+
+        const iframe = this.iframeRef.value;
+
+        if (!iframe) {
+            this.#logger.debug(`No iframe found, skipping.`);
+            return;
+        }
+
+        const { contentDocument } = iframe;
+
+        if (!contentDocument) {
+            this.#logger.debug("No iframe content window found, skipping.");
+
+            return;
+        }
+
+        this.#logger.debug(`Rendering interactive.`);
+
+        const challengeURL = controller.prepareURL();
+
+        if (!challengeURL) {
+            throw new Error("Could not prepare challenge URL");
+        }
+
+        const captchaElement = controller.interactive();
+        const template = iframeTemplate(captchaElement, {
+            challengeURL: challengeURL.toString(),
+            theme: this.activeTheme,
+            scriptOnLoad: !(controller instanceof TurnstileController),
+        });
+
+        if (
+            controller instanceof GReCaptchaController ||
+            controller instanceof HCaptchaController
+        ) {
+            // reCAPTCHA's & hCaptcha's domain verification can't seem to penetrate the true origin
+            // of the page when loaded from a blob URL, likely due to their double-nested
+            // iframe structure.
+            // We fallback to the deprecated `document.write` to get around this.
+            this.#iframeSource = "about:blank";
+
+            requestAnimationFrame(() => {
+                contentDocument.open();
+                contentDocument.write(template);
+                contentDocument.close();
+>>>>>>> 59ac8ba59 ( web: Fix duplicate Turnstile widgets after extended idle (#21380))
             });
 
             return;
