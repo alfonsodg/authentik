@@ -57,9 +57,6 @@ export class TypeCreateWizardPage extends WithLicenseSummary(WizardPage) {
                 font-size: 2em;
                 line-height: 1;
             }
-            :host([theme="dark"]) .pf-c-card__header-main .font-awesome {
-                filter: invert(1);
-            }
             .pf-c-page__main-section {
                 margin-bottom: 2rem;
             }
