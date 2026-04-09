@@ -2,7 +2,7 @@ import "#elements/LicenseNotice";
 import "#elements/Alert";
 
 import { WithLicenseSummary } from "#elements/mixins/license";
-import { FontAwesomeProtocol, resolveThemedUrl } from "#elements/utils/images";
+import { renderIcon } from "#elements/utils/images";
 import { WizardPage } from "#elements/wizard/WizardPage";
 
 import { TypeCreate } from "@goauthentik/api";
@@ -109,11 +109,11 @@ export class TypeCreateWizardPage extends WithLicenseSummary(WizardPage) {
             >
                 ${this.types.map((type, idx) => {
                     const disabled = !!(type.requiresEnterprise && !this.hasEnterpriseLicense);
-                    const resolvedIcon = resolveThemedUrl(
-                        type.iconUrl,
-                        type.iconThemedUrls,
-                        this.activeTheme,
-                    );
+                    const icon = renderIcon(type.iconUrl, type.iconThemedUrls, this.activeTheme, {
+                        alt: msg(str`${type.name} Icon`),
+                        ariaHidden: true,
+                        className: "font-awesome",
+                    });
 
                     const selected = this.selectedType === type;
 
@@ -140,21 +140,10 @@ export class TypeCreateWizardPage extends WithLicenseSummary(WizardPage) {
                             this.selectedType = type;
                         }}
                     >
-                        ${resolvedIcon
+                        ${icon !== nothing
                             ? html`<div role="presentation" class="pf-c-card__header">
                                   <div role="presentation" class="pf-c-card__header-main">
-                                      ${resolvedIcon.startsWith(FontAwesomeProtocol)
-                                          ? html`<i
-                                                aria-hidden="true"
-                                                class="font-awesome fas ${resolvedIcon.slice(
-                                                    FontAwesomeProtocol.length,
-                                                )}"
-                                            ></i>`
-                                          : html`<img
-                                                aria-hidden="true"
-                                                src=${resolvedIcon}
-                                                alt=${msg(str`${type.name} Icon`)}
-                                            />`}
+                                      ${icon}
                                   </div>
                               </div>`
                             : nothing}
