@@ -112,7 +112,6 @@ export class TypeCreateWizardPage extends WithLicenseSummary(WizardPage) {
                     const icon = renderIcon(type.iconUrl, type.iconThemedUrls, this.activeTheme, {
                         alt: msg(str`${type.name} Icon`),
                         ariaHidden: true,
-                        className: "font-awesome",
                     });
 
                     const selected = this.selectedType === type;
