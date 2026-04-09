@@ -1,10 +1,8 @@
 import "#elements/LicenseNotice";
 import "#elements/Alert";
 
-import { ResolvedUITheme } from "#common/theme";
-
 import { WithLicenseSummary } from "#elements/mixins/license";
-import { FontAwesomeProtocol } from "#elements/utils/images";
+import { FontAwesomeProtocol, resolveThemedUrl } from "#elements/utils/images";
 import { WizardPage } from "#elements/wizard/WizardPage";
 
 import { TypeCreate } from "@goauthentik/api";
@@ -99,13 +97,6 @@ export class TypeCreateWizardPage extends WithLicenseSummary(WizardPage) {
         );
     };
 
-    #resolveTypeIcon(type: TypeCreate, theme: ResolvedUITheme): string | undefined {
-        if (theme && type.iconThemedUrls?.[theme]) {
-            return type.iconThemedUrls[theme];
-        }
-        return type.iconUrl ?? undefined;
-    }
-
     protected renderGrid(): TemplateResult {
         return html`${this.hasSlotted("above-form")
                 ? html`<div class="pf-c-page__main-section"><slot name="above-form"></slot></div>`
@@ -118,7 +109,11 @@ export class TypeCreateWizardPage extends WithLicenseSummary(WizardPage) {
             >
                 ${this.types.map((type, idx) => {
                     const disabled = !!(type.requiresEnterprise && !this.hasEnterpriseLicense);
-                    const resolvedIcon = this.#resolveTypeIcon(type, this.activeTheme);
+                    const resolvedIcon = resolveThemedUrl(
+                        type.iconUrl,
+                        type.iconThemedUrls,
+                        this.activeTheme,
+                    );
 
                     const selected = this.selectedType === type;
 
