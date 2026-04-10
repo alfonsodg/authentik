@@ -3,8 +3,6 @@ PWD = $(shell pwd)
 UID = $(shell id -u)
 GID = $(shell id -g)
 
-include ../../scripts/make/container.mk
-
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
 	SED_INPLACE = /usr/bin/sed -i ''
@@ -17,7 +15,7 @@ ifndef version
 	$(error Usage: make build version=20xx.xx.xx)
 endif
 	rm -rf "${PWD}/src"
-	$(CONTAINER_COMPOSE) run --rm --user "${UID}:${GID}" gen \
+	docker compose run --rm --user "${UID}:${GID}" gen \
 		generate \
 		-i /schema.yml \
 		-g rust \
