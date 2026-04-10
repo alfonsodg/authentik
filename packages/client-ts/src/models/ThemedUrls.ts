@@ -13,23 +13,18 @@
  */
 
 /**
- * Themed URLs - maps theme names to URLs for light and dark themes
+ * URL variants keyed by theme name. Includes a fallback URL.
  * @export
  * @interface ThemedUrls
  */
 export interface ThemedUrls {
+    [key: string]: string | any;
     /**
      *
      * @type {string}
      * @memberof ThemedUrls
      */
-    light?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ThemedUrls
-     */
-    dark?: string | null;
+    fallback?: string | null;
 }
 
 /**
@@ -48,8 +43,8 @@ export function ThemedUrlsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         return json;
     }
     return {
-        light: json["light"] == null ? undefined : json["light"],
-        dark: json["dark"] == null ? undefined : json["dark"],
+        ...json,
+        fallback: json["fallback"] == null ? undefined : json["fallback"],
     };
 }
 
@@ -66,7 +61,7 @@ export function ThemedUrlsToJSONTyped(
     }
 
     return {
-        light: value["light"],
-        dark: value["dark"],
+        ...value,
+        fallback: value["fallback"],
     };
 }

@@ -18,10 +18,9 @@ import (
 // checks if the ThemedUrls type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ThemedUrls{}
 
-// ThemedUrls Themed URLs - maps theme names to URLs for light and dark themes
+// ThemedUrls URL variants keyed by theme name. Includes a fallback URL.
 type ThemedUrls struct {
-	Light                NullableString `json:"light,omitempty"`
-	Dark                 NullableString `json:"dark,omitempty"`
+	Fallback             NullableString `json:"fallback,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,90 +43,47 @@ func NewThemedUrlsWithDefaults() *ThemedUrls {
 	return &this
 }
 
-// GetLight returns the Light field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ThemedUrls) GetLight() string {
-	if o == nil || IsNil(o.Light.Get()) {
+// GetFallback returns the Fallback field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ThemedUrls) GetFallback() string {
+	if o == nil || IsNil(o.Fallback.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Light.Get()
+	return *o.Fallback.Get()
 }
 
-// GetLightOk returns a tuple with the Light field value if set, nil otherwise
+// GetFallbackOk returns a tuple with the Fallback field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ThemedUrls) GetLightOk() (*string, bool) {
+func (o *ThemedUrls) GetFallbackOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Light.Get(), o.Light.IsSet()
+	return o.Fallback.Get(), o.Fallback.IsSet()
 }
 
-// HasLight returns a boolean if a field has been set.
-func (o *ThemedUrls) HasLight() bool {
-	if o != nil && o.Light.IsSet() {
+// HasFallback returns a boolean if a field has been set.
+func (o *ThemedUrls) HasFallback() bool {
+	if o != nil && o.Fallback.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetLight gets a reference to the given NullableString and assigns it to the Light field.
-func (o *ThemedUrls) SetLight(v string) {
-	o.Light.Set(&v)
+// SetFallback gets a reference to the given NullableString and assigns it to the Fallback field.
+func (o *ThemedUrls) SetFallback(v string) {
+	o.Fallback.Set(&v)
 }
 
-// SetLightNil sets the value for Light to be an explicit nil
-func (o *ThemedUrls) SetLightNil() {
-	o.Light.Set(nil)
+// SetFallbackNil sets the value for Fallback to be an explicit nil
+func (o *ThemedUrls) SetFallbackNil() {
+	o.Fallback.Set(nil)
 }
 
-// UnsetLight ensures that no value is present for Light, not even an explicit nil
-func (o *ThemedUrls) UnsetLight() {
-	o.Light.Unset()
-}
-
-// GetDark returns the Dark field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ThemedUrls) GetDark() string {
-	if o == nil || IsNil(o.Dark.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.Dark.Get()
-}
-
-// GetDarkOk returns a tuple with the Dark field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ThemedUrls) GetDarkOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Dark.Get(), o.Dark.IsSet()
-}
-
-// HasDark returns a boolean if a field has been set.
-func (o *ThemedUrls) HasDark() bool {
-	if o != nil && o.Dark.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDark gets a reference to the given NullableString and assigns it to the Dark field.
-func (o *ThemedUrls) SetDark(v string) {
-	o.Dark.Set(&v)
-}
-
-// SetDarkNil sets the value for Dark to be an explicit nil
-func (o *ThemedUrls) SetDarkNil() {
-	o.Dark.Set(nil)
-}
-
-// UnsetDark ensures that no value is present for Dark, not even an explicit nil
-func (o *ThemedUrls) UnsetDark() {
-	o.Dark.Unset()
+// UnsetFallback ensures that no value is present for Fallback, not even an explicit nil
+func (o *ThemedUrls) UnsetFallback() {
+	o.Fallback.Unset()
 }
 
 func (o ThemedUrls) MarshalJSON() ([]byte, error) {
@@ -140,11 +96,8 @@ func (o ThemedUrls) MarshalJSON() ([]byte, error) {
 
 func (o ThemedUrls) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Light.IsSet() {
-		toSerialize["light"] = o.Light.Get()
-	}
-	if o.Dark.IsSet() {
-		toSerialize["dark"] = o.Dark.Get()
+	if o.Fallback.IsSet() {
+		toSerialize["fallback"] = o.Fallback.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -168,8 +121,7 @@ func (o *ThemedUrls) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "light")
-		delete(additionalProperties, "dark")
+		delete(additionalProperties, "fallback")
 		o.AdditionalProperties = additionalProperties
 	}
 

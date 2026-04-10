@@ -110,8 +110,7 @@ class PlexSource(ScheduledModel, Source):
                     "slug": self.slug,
                 }
             ),
-            icon_url=self.icon_url,
-            icon_themed_urls=self.icon_themed_urls,
+            icon_url=self.icon_dynamic_url,
             name=self.name,
             promoted=self.promoted,
         )
@@ -122,8 +121,7 @@ class PlexSource(ScheduledModel, Source):
                 "title": self.name,
                 "component": "ak-user-settings-source-plex",
                 "configure_url": self.client_id,
-                "icon_url": self.icon_url,
-                "icon_themed_urls": self.icon_themed_urls,
+                "icon_url": self.icon_dynamic_url,
             }
         )
 

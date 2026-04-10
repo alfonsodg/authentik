@@ -278,8 +278,7 @@ class SAMLSource(Source):
                 }
             ),
             name=self.name,
-            icon_url=self.icon_url,
-            icon_themed_urls=self.icon_themed_urls,
+            icon_url=self.icon_dynamic_url,
             promoted=self.promoted,
         )
 
@@ -292,8 +291,7 @@ class SAMLSource(Source):
                     "authentik_sources_saml:login",
                     kwargs={"source_slug": self.slug},
                 ),
-                "icon_url": self.icon_url,
-                "icon_themed_urls": self.icon_themed_urls,
+                "icon_url": self.icon_dynamic_url,
             }
         )
 

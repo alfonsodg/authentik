@@ -10,31 +10,21 @@ use serde::{Deserialize, Serialize};
 
 use crate::models;
 
-/// ThemedUrls : Themed URLs - maps theme names to URLs for light and dark themes
+/// ThemedUrls : URL variants keyed by theme name. Includes a fallback URL.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ThemedUrls {
     #[serde(
-        rename = "light",
+        rename = "fallback",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub light: Option<Option<String>>,
-    #[serde(
-        rename = "dark",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub dark: Option<Option<String>>,
+    pub fallback: Option<Option<String>>,
 }
 
 impl ThemedUrls {
-    /// Themed URLs - maps theme names to URLs for light and dark themes
+    /// URL variants keyed by theme name. Includes a fallback URL.
     pub fn new() -> ThemedUrls {
-        ThemedUrls {
-            light: None,
-            dark: None,
-        }
+        ThemedUrls { fallback: None }
     }
 }

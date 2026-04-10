@@ -292,6 +292,8 @@ pub mod duo_device_request;
 pub use self::duo_device_request::DuoDeviceRequest;
 pub mod duo_response_enum;
 pub use self::duo_response_enum::DuoResponseEnum;
+pub mod dynamic_url;
+pub use self::dynamic_url::DynamicUrl;
 pub mod email_challenge;
 pub use self::email_challenge::EmailChallenge;
 pub mod email_challenge_response_request;

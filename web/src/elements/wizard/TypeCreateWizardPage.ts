@@ -2,7 +2,7 @@ import "#elements/LicenseNotice";
 import "#elements/Alert";
 
 import { WithLicenseSummary } from "#elements/mixins/license";
-import { renderIcon } from "#elements/utils/images";
+import { renderDynamicIcon } from "#elements/utils/images";
 import { WizardPage } from "#elements/wizard/WizardPage";
 
 import { TypeCreate } from "@goauthentik/api";
@@ -109,7 +109,9 @@ export class TypeCreateWizardPage extends WithLicenseSummary(WizardPage) {
             >
                 ${this.types.map((type, idx) => {
                     const disabled = !!(type.requiresEnterprise && !this.hasEnterpriseLicense);
-                    const icon = renderIcon(type.iconUrl, type.iconThemedUrls, this.activeTheme, {
+                    const icon = renderDynamicIcon({
+                        urls: type.iconUrl,
+                        theme: this.activeTheme,
                         alt: msg(str`${type.name} Icon`),
                         ariaHidden: true,
                     });

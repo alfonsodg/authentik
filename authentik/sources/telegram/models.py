@@ -60,8 +60,7 @@ class TelegramSource(Source):
                 }
             ),
             name=self.name,
-            icon_url=self.icon_url,
-            icon_themed_urls=self.icon_themed_urls,
+            icon_url=self.icon_dynamic_url,
             promoted=self.promoted,
         )
 
@@ -70,8 +69,7 @@ class TelegramSource(Source):
             data={
                 "title": self.name,
                 "component": "ak-user-settings-source-telegram",
-                "icon_url": self.icon_url,
-                "icon_themed_urls": self.icon_themed_urls,
+                "icon_url": self.icon_dynamic_url,
                 "configure_url": urlencode(
                     {
                         "bot_username": self.bot_username,

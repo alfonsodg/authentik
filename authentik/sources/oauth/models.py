@@ -154,8 +154,7 @@ class OAuthSource(NonCreatableType, Source):
         return UILoginButton(
             name=self.name,
             challenge=provider.login_challenge(self, request),
-            icon_url=self.icon_url,
-            icon_themed_urls=self.icon_themed_urls,
+            icon_url=self.icon_dynamic_url,
             promoted=self.promoted,
         )
 
@@ -168,8 +167,7 @@ class OAuthSource(NonCreatableType, Source):
                     "authentik_sources_oauth:oauth-client-login",
                     kwargs={"source_slug": self.slug},
                 ),
-                "icon_url": self.icon_url,
-                "icon_themed_urls": self.icon_themed_urls,
+                "icon_url": self.icon_dynamic_url,
             }
         )
 
